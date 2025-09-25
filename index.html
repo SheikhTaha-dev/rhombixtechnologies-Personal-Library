@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Book Library</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <div class="sidebar">
+      <h2>📚 Library</h2>
+      <ul>
+        <li class="active">Home</li>
+        <li>Discover</li>
+        <li>Borrowed</li>
+        <li>Settings</li>
+      </ul>
+    </div>
+
+    <div class="main-content">
+      <header>
+        <h1>My Personal Book Library</h1>
+        <input
+          type="text"
+          id="searchBar"
+          placeholder="🔍 Search by title or author..."
+        />
+        <select id="categoryFilter">
+          <option value="all">All Categories</option>
+          <option value="Fiction">Fiction</option>
+          <option value="Classic">Classic</option>
+          <option value="Self-help">Self-help</option>
+          <option value="History">History</option>
+          <option value="Science">Science</option>
+          <option value="Education">Education</option>
+        </select>
+        <button id="addBookBtn">+ Add Book</button>
+      </header>
+
+      <section class="books" id="allBooks"></section>
+
+      <section class="borrowed-section">
+        <h2>Borrowed Books</h2>
+        <div class="borrowed-list" id="borrowedList">
+          <p class="empty-msg">No books borrowed yet.</p>
+        </div>
+      </section>
+    </div>
+
+    <div id="bookModal" class="modal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Add New Book</h2>
+        <form id="bookForm">
+          <input type="text" id="title" placeholder="Book Title" required />
+          <input type="text" id="author" placeholder="Author" required />
+          <input type="text" id="category" placeholder="Category" required />
+          <input type="url" id="image" placeholder="Image URL (optional)" />
+          <input
+            type="number"
+            id="progress"
+            placeholder="Progress % (0-100)"
+            min="0"
+            max="100"
+            value="0"
+          />
+          <button type="submit">Add Book</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
